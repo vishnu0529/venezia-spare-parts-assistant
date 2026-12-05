@@ -23,3 +23,7 @@ Paused time (waiting on Vishnu, no work happening) is logged as a pause and not 
 - 13:35 GMT: code review done; fixed 8 findings (grounding checks, unknown-code hand-off in all modes, crash on odd JSON, inbox shows plain text). 12 tests pass. Confirmation eval run 3 on the reviewed code.
 - 13:39 GMT: Phase 4 done apart from the push (waiting on Vishnu's yes to create the public GitHub repo). Phase 5: SEND.md drafted.
 - 13:40 GMT: PAUSED, waiting on the push decision. Used so far: 7 + 2 + 65 = 74 min (1 h 14 min). The push and the final SEND.md link will be added to this total.
+- 15:08 GMT: resumed after Vishnu's go-ahead. Created public repo github.com/vishnu0529/venezia-spare-parts-assistant and pushed. SEND.md link and time filled.
+- 15:10 GMT: STOP. Phase 5 done.
+
+**Total: 76 min (1 h 16 min) of the 3 h cap.** Made up of 7 min (03:27 to 03:34) + 2 min (12:20 to 12:22) + 65 min (12:35 to 13:40) + 2 min (15:08 to 15:10). Pauses while waiting on Vishnu (key, push decision) are not counted.
