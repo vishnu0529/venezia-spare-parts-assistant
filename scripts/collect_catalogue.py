@@ -8,6 +8,7 @@ Writes data/raw_products.jsonl as it goes, then data/catalogue.csv.
 """
 
 import csv
+import html
 import json
 import re
 import sys
@@ -149,6 +150,8 @@ def write_csv() -> None:
         if key in parts:
             continue
         parts.add(key)
+        for k in ("name", "description", "brand"):
+            row[k] = html.unescape(row[k])
         row["compatible_with"] = fits_from_name(row["name"], row["part_number"])
         try:
             if float(row["price"] or 0) == 0:

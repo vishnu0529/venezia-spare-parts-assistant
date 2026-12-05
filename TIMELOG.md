@@ -13,3 +13,9 @@ Paused time (waiting on Vishnu, no work happening) is logged as a pause and not 
 - 12:40 GMT: Phase 0 done (BRIEF.md pending advert text). Phase 1 start.
 - 12:46 GMT: BRIEF.md written from the CLAUDE.md scope (advert text unavailable, per Vishnu).
 - 12:52 GMT: collector lost DNS mid-run (23 products saved). Restarted it, skipping pages already saved; trimmed later categories to keep near 120 products.
+- 13:09 GMT: Phase 1 done. 102 products, 5 categories (collection overlapped with Phase 2 coding).
+- 13:10 GMT: Phase 2 done (5 example questions run, 9 tests pass). Phase 3 start.
+- 13:17 GMT: eval run 1 on gemini-3.6-flash stopped at item 15: free tier allows 20 requests/day for that model. Probed others: 3.8-flash and 3.5-flash-lite answer, 3.5-flash out of quota, 3.7-flash overloaded, 2.5-flash retired. Switched to gemini-3.5-flash-lite and restarted the eval from item 1 (partial run discarded, noted in RESULTS.md).
+- 13:29 GMT: eval run 1 complete on gemini-3.5-flash-lite: 16/20 answerable, 10/10 traps.
+- 13:31 GMT: fixed 2 failures (answer check joined 'part 98127000' into a fake code; model codes in descriptions such as Kappa UP200 were not searched). Re-running eval once.
+- 13:35 GMT: Phase 3 done. RESULTS.md written. Phase 4 start.

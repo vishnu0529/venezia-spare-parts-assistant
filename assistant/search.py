@@ -4,7 +4,7 @@ Order:
 1. Part-number lookup. Any token that looks like a part code is normalised
    (case, spaces, dashes, dots stripped) and matched exactly against the
    catalogue. An exact hit means we answer from that row only.
-2. Prefix and model-code lookup. "MB1039" can match MB1039-01 and MB1039-02
+2. Prefix and model-code lookup (name, fits or description). "MB1039" can match MB1039-01 and MB1039-02
    (ambiguous, so answer.py asks which one). A code that appears in a row's
    name or "fits" field (a tap or valve model) also counts.
 3. Hybrid search (dense + BM25, fused with RRF) for descriptive questions.
@@ -36,9 +36,11 @@ def looks_like_code(token: str) -> bool:
     return has_digit and (len(norm) >= 6 or bool(re.search(r"[\-.]", token)))
 
 
-def code_tokens(query: str) -> list[str]:
+def code_tokens(query: str, join_pairs: bool = True) -> list[str]:
     tokens = _CODE_RE.findall(query)
     codes = [t for t in tokens if looks_like_code(t)]
+    if not join_pairs:
+        return codes
     # "MB 1129" typed with a space: try adjacent pairs too.
     for a, b in zip(tokens, tokens[1:], strict=False):
         if (
@@ -90,7 +92,9 @@ def lookup_codes(query: str) -> SearchResult:
         mod = [
             r
             for r in rows
-            if norm in normalise(r["compatible_with"]) or norm in normalise(r["name"])
+            if norm in normalise(r["compatible_with"])
+            or norm in normalise(r["name"])
+            or norm in normalise(r["description"])
         ]
         if mod:
             model.extend(mod)

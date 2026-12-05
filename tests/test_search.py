@@ -131,3 +131,9 @@ def test_human_topics_hand_off_without_llm(monkeypatch):
     ]:
         assert answer_mod.answer(q).status == "handoff"
     assert calls == []
+
+
+def test_part_word_before_number_is_not_an_invented_code():
+    # Eval run 1 item 8: "part 98127000" was joined into "Part98127000".
+    text = "Yes, part [MB1129] is the Adora 28mm Basin Tap Cartridge MB1129."
+    assert answer_mod.check_answer(text, ["MB1129"], [ROWS[0]]) is None

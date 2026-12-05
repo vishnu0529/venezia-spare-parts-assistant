@@ -137,7 +137,7 @@ def check_answer(text: str, cited: list[str], rows: list[dict]) -> str | None:
             return f"{part} listed but not cited in the text"
     source = normalise(" ".join(" ".join(str(r.get(k, "")) for k in FIELDS) for r in rows))
     # Prices are checked below; Mira-style codes like 928.19 look like prices.
-    for code in code_tokens(re.sub(r"£\s*\d+(?:\.\d{1,2})?", " ", text)):
+    for code in code_tokens(re.sub(r"£\s*\d+(?:\.\d{1,2})?", " ", text), join_pairs=False):
         if normalise(code) not in source:
             return f"mentions {code}, which is not in the cited rows"
     prices = {r["price"].strip() for r in rows if r.get("price")}
@@ -219,7 +219,11 @@ def _answer(question: str, already_clarified: bool) -> Reply:
     feedback = None
     p_tok = c_tok = 0
     for _attempt in range(2):  # first try plus one retry
-        data, result = _ask_llm(question, rows, feedback)
+        try:
+            data, result = _ask_llm(question, rows, feedback)
+        except Exception as exc:  # quota, network, timeout: a person answers instead
+            return Reply("handoff", "", reason=f"LLM error: {type(exc).__name__}: {str(exc)[:120]}",
+                         search_mode=found.mode, candidates=candidates)
         p_tok += result.prompt_tokens
         c_tok += result.completion_tokens
         status = data.get("status")

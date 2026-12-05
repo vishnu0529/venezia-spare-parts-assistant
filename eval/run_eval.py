@@ -37,6 +37,9 @@ def main(label: str) -> None:
     results = []
     for item in items:
         reply = answer_mod.answer(item["question"])
+        if reply.reason.startswith("LLM error"):
+            # Do not let an outage score as a correct trap hand-off.
+            sys.exit(f"Stopped at item {item['id']}: {reply.reason}")
         ok = score(item, reply)
         results.append(
             {

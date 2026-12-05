@@ -6,7 +6,7 @@ load_dotenv()
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "google")
-LLM_MODEL = os.environ.get("LLM_MODEL", "gemini-3.6-flash")
+LLM_MODEL = os.environ.get("LLM_MODEL", "gemini-3.5-flash-lite")
 QDRANT_LOCAL_PATH = os.environ.get("QDRANT_LOCAL_PATH", "qdrant_data")
 QDRANT_COLLECTION = os.environ.get("QDRANT_COLLECTION", "venezia_parts")
 TOP_K = int(os.environ.get("TOP_K", "5"))
