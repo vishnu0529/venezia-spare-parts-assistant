@@ -27,3 +27,7 @@ Paused time (waiting on Vishnu, no work happening) is logged as a pause and not 
 - 15:10 GMT: STOP. Phase 5 done.
 
 **Total: 76 min (1 h 16 min) of the 3 h cap.** Made up of 7 min (03:27 to 03:34) + 2 min (12:20 to 12:22) + 65 min (12:35 to 13:40) + 2 min (15:08 to 15:10). Pauses while waiting on Vishnu (key, push decision) are not counted.
+- 19:44 GMT: resumed for a frontend polish pass (Vishnu asked for a professional UI). Clock running again.
+- 19:52 GMT: STOP. Frontend pass done: redesigned app (header, example questions, part cards, clarify flow, filterable team inbox, catalogue tab), checked in the browser, screenshots in README. (8 min)
+
+**Revised total: 84 min (1 h 24 min) of the 3 h cap.** 76 min for the build plus 8 min for the frontend pass (19:44 to 19:52).

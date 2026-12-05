@@ -15,7 +15,7 @@ Run it: install the requirements, add a Gemini key, then `python -m assistant.in
 
 I tested it on 30 questions written before the first run: 18/20 answered with the right part cited on the final run (16 and 17 on earlier runs), and 10/10 trick questions handed to a person every time. It uses a 102-product public sample of your site, not live with customers.
 
-Time taken: 1 hour 16 minutes.
+Time taken: 1 hour 24 minutes.
 
 Happy to run it on your real product list whenever suits.
 

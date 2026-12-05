@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#16507a"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f6f9"
+textColor = "#1b2733"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+# Reloading modules would open a second local Qdrant client on the same folder.
+fileWatcherType = "none"

@@ -4,6 +4,16 @@ A small assistant that answers customer questions about spare parts using only t
 Built for Ross at Venezia as the AI challenge. Not live with customers.
 Time taken: see [TIMELOG.md](TIMELOG.md).
 
+## Screenshots
+
+![Customer chat with a cited answer and a hand-off](docs/2-chat.png)
+
+| Start screen with example questions | Team inbox of hand-offs |
+|---|---|
+| ![Start screen](docs/1-home.png) | ![Team inbox](docs/3-team-inbox.png) |
+
+The app has three tabs: **Customer chat** (answers with part cards, price and product link, or a clear hand-off), **Team inbox** (every hand-off with its reason and candidate parts, filterable) and **Catalogue** (the products it can answer from).
+
 ## What it does
 
 - Finds a part by exact part number or brand code, typed any way ("MB1129", "mb 1129", "mb-1129").
