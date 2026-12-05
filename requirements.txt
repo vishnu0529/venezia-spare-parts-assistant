@@ -1,0 +1,7 @@
+qdrant-client>=1.9
+fastembed>=0.3
+rank_bm25>=0.2
+google-genai>=0.1
+streamlit>=1.35
+python-dotenv>=1.0
+pytest
