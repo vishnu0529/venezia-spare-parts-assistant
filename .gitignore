@@ -8,3 +8,5 @@ venv/
 qdrant_data/
 data/handoffs.jsonl
 .DS_Store
+data/raw_products.jsonl
+eval/handoffs_eval.jsonl

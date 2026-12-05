@@ -7,6 +7,7 @@ and brand-code tokens rank well against dense embeddings, which underrank
 short alphanumeric codes.
 """
 
+import atexit
 import re
 
 from qdrant_client import QdrantClient
@@ -32,6 +33,7 @@ def get_client() -> QdrantClient:
     global _client
     if _client is None:
         _client = QdrantClient(path=QDRANT_LOCAL_PATH)
+        atexit.register(_client.close)  # avoids noisy shutdown errors
         _ensure_collection(_client)
     return _client
 
@@ -130,7 +132,15 @@ def search(query: str, top_k: int | None = None) -> list[dict]:
     pool = max(limit * 2, limit + 5)
     dense = _dense_search(client, query, pool)
     keyword = _keyword_search(client, query, pool)
-    return _fuse_rrf([dense, keyword], limit)
+    fused = _fuse_rrf([dense, keyword], limit)
+    # RRF scores are rank-based, so keep the raw cosine and BM25 scores too:
+    # answer.py uses them to decide "nothing relevant, hand off".
+    dense_by_id = {d["chunk_id"]: d["score"] for d in dense}
+    bm25_by_id = {k["chunk_id"]: k["score"] for k in keyword}
+    for chunk in fused:
+        chunk["dense_score"] = dense_by_id.get(chunk["chunk_id"], 0.0)
+        chunk["bm25_score"] = bm25_by_id.get(chunk["chunk_id"], 0.0)
+    return fused
 
 
 def reset_collection() -> None:
