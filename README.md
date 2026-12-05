@@ -47,8 +47,9 @@ Full write-up with every failure: [eval/RESULTS.md](eval/RESULTS.md).
 |---|---|---|---|
 | 1, before fixes | 16/20 | 10/10 | 6.6 s |
 | 2, after 2 fixes | 17/20 | 10/10 | 6.8 s |
+| 3, final code after code review | 18/20 | 10/10 | 6.9 s |
 
-Run 2 failures: one exact part-number question handed off because the model returned malformed output twice (it passed in run 1), and two loose questions where it asked a clarifying question between two or three equally good matches instead of picking one.
+Final run failures: two loose questions where it asked a clarifying question between two or three equally good matches instead of picking one. In run 2 one part-number question also handed off because the model returned malformed output twice; it passed in runs 1 and 3, so expect about one question of variation between runs.
 No trap got an invented part, price or answer.
 Latency includes a 7 second gap between model calls to stay inside the free tier. About 640 tokens in and 100 out per question that reaches the model.
 
@@ -76,7 +77,7 @@ Example from the demo:
 - Uses a small free model (`gemini-3.5-flash-lite`). It occasionally returns malformed output; that becomes a hand-off, not a wrong answer. The free tier also limits calls per day.
 - "Fits" data is thin: only what product names and descriptions say. Real compatibility data would make "does X fit Y" much stronger.
 - The rules that send installation, gas, refunds, orders and stock to a person are keyword based, so they can miss unusual wording or catch a harmless question.
-- Not live with customers. No login, no rate limiting, single user.
+- Not live with customers. No login, no rate limiting, single user. The Team inbox tab is open to anyone using the app; in production it would sit behind staff login.
 
 ## What I would do next with your real catalogue
 

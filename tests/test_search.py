@@ -113,7 +113,7 @@ def test_cited_answer_passes():
 
 def test_invented_price_or_code_is_rejected():
     rows = [ROWS[0]]
-    assert "£9.99" in answer_mod.check_answer(
+    assert "9.99" in answer_mod.check_answer(
         "[MB1129] Adora cartridge, £9.99", ["MB1129"], rows
     )
     assert "MB2000" in answer_mod.check_answer(
@@ -137,3 +137,27 @@ def test_part_word_before_number_is_not_an_invented_code():
     # Eval run 1 item 8: "part 98127000" was joined into "Part98127000".
     text = "Yes, part [MB1129] is the Adora 28mm Basin Tap Cartridge MB1129."
     assert answer_mod.check_answer(text, ["MB1129"], [ROWS[0]]) is None
+
+
+def test_review_fixes_grounding():
+    rows = [ROWS[1]]
+    # A code cut down from a real one is not accepted.
+    assert answer_mod.check_answer(
+        "[MB1039-01] Adora cartridge, also MB103", ["MB1039-01"], rows
+    )
+    # Stock or delivery claims are rejected: the catalogue holds neither.
+    assert answer_mod.check_answer(
+        "[MB1039-01] Adora cartridge is in stock", ["MB1039-01"], rows
+    )
+    # A bracketed code that is not cited is rejected.
+    assert answer_mod.check_answer(
+        "[MB1039-01] or [ZZ1] Adora cartridge", ["MB1039-01"], rows
+    )
+
+
+def test_unknown_code_next_to_known_code_hands_off(monkeypatch):
+    fake, calls = _fake_llm([{"status": "answer"}])
+    monkeypatch.setattr(answer_mod, "_ask_llm", fake)
+    reply = answer_mod.answer("price of ZZ9999X and MB1129")
+    assert reply.status == "handoff" and "ZZ9999X" in reply.reason
+    assert calls == []

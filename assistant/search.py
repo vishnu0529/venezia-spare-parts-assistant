@@ -17,7 +17,7 @@ from functools import lru_cache
 from assistant.ingest import load_rows
 
 _CODE_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9\-./]*[A-Za-z0-9]")
-_UNIT_RE = re.compile(r"^\d+(mm|cm|m|bar|l|in|inch|kg|g|v|w|kw)$", re.I)
+_UNIT_RE = re.compile(r"^\d+(?:[.\-/]\d+)*(mm|cm|m|bar|l|in|inch|kg|g|v|w|kw)$", re.I)
 
 
 def normalise(code: str) -> str:

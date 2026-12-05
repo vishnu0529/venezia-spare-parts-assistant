@@ -103,7 +103,7 @@ def log_handoff(question: str, candidates: list[str], reason: str) -> None:
     HANDOFF_LOG.parent.mkdir(exist_ok=True)
     record = {
         "time": datetime.now(UTC).isoformat(timespec="seconds"),
-        "question": question,
+        "question": question[:500],
         "candidates": candidates,
         "reason": reason,
     }
@@ -135,15 +135,27 @@ def check_answer(text: str, cited: list[str], rows: list[dict]) -> str | None:
             return f"cited {part}, which was not retrieved"
         if f"[{part}]".upper() not in text.upper():
             return f"{part} listed but not cited in the text"
-    source = normalise(" ".join(" ".join(str(r.get(k, "")) for k in FIELDS) for r in rows))
+    cited_rows = [by_part[normalise(p)] for p in cited]
+    for token in re.findall(r"\[([^\]]+)\]", text):
+        if normalise(token) not in {normalise(p) for p in cited}:
+            return f"bracketed [{token}] is not a cited part"
+    # Whole-token match, so a cut-down "MB103" from "MB1039" does not pass.
+    known = set()
+    for r in rows:
+        known.add(normalise(r["part_number"]))
+        row_text = " ".join(str(r.get(k, "")) for k in FIELDS)
+        known.update(normalise(t) for t in code_tokens(row_text, join_pairs=False))
     # Prices are checked below; Mira-style codes like 928.19 look like prices.
     for code in code_tokens(re.sub(r"£\s*\d+(?:\.\d{1,2})?", " ", text), join_pairs=False):
-        if normalise(code) not in source:
+        if normalise(code) not in known:
             return f"mentions {code}, which is not in the cited rows"
-    prices = {r["price"].strip() for r in rows if r.get("price")}
-    for price in re.findall(r"£\s*(\d+(?:\.\d{1,2})?)", text):
-        if not any(abs(float(price) - float(p)) < 0.005 for p in prices):
-            return f"mentions £{price}, which is not a catalogue price"
+    prices = {r["price"].strip() for r in cited_rows if r.get("price")}
+    for price in re.findall(r"(?:£|GBP)\s*(\d+(?:\.\d{1,2})?)|(\d+(?:\.\d{1,2})?)\s*(?:pounds|GBP)", text, re.I):
+        value = float(price[0] or price[1])
+        if not any(abs(value - float(p)) < 0.005 for p in prices):
+            return f"mentions a price of {value:.2f} that is not on the cited parts"
+    if re.search(r"\b(in stock|out of stock|next day|deliver\w*|dispatch\w*)\b", text, re.I):
+        return "mentions stock or delivery, which the catalogue does not hold"
     return None
 
 
@@ -162,6 +174,8 @@ def _ask_llm(question: str, rows: list[dict], feedback: str | None):
     try:
         data = json.loads(cleaned)
     except json.JSONDecodeError:
+        data = {"status": "invalid", "answer": "", "cited_parts": []}
+    if not isinstance(data, dict) or not isinstance(data.get("cited_parts", []), list):
         data = {"status": "invalid", "answer": "", "cited_parts": []}
     return data, result
 
@@ -199,15 +213,15 @@ def _answer(question: str, already_clarified: bool) -> Reply:
             reason="no matching product in the catalogue",
             search_mode=found.mode,
         )
+    if found.unmatched_codes:  # any unknown code, even next to a known one
+        return Reply(
+            "handoff",
+            "",
+            reason=f"part code {', '.join(found.unmatched_codes)} is not in the catalogue",
+            search_mode=found.mode,
+            candidates=candidates,
+        )
     if found.mode == "hybrid":
-        if found.unmatched_codes:
-            return Reply(
-                "handoff",
-                "",
-                reason=f"part code {', '.join(found.unmatched_codes)} is not in the catalogue",
-                search_mode=found.mode,
-                candidates=candidates,
-            )
         if max(r.get("dense_score", 0.0) for r in found.rows) < DENSE_MIN:
             return Reply(
                 "handoff",

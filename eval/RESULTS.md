@@ -41,3 +41,17 @@ Failures:
 - An earlier attempt at run 1 on `gemini-3.6-flash` stopped at item 15 when the free tier's 20 requests a day ran out. A second attempt stopped at item 13 on a network drop. Both partial runs were discarded; the eval stops rather than score an LLM error as a trap hand-off.
 - 7 of 30 questions never reach the LLM: unknown part codes and questions that need a person are handed off by rules, which also makes them instant.
 - Raw per-question results: `results_run1.json`, `results_run2.json`.
+
+## Run 3 (final code, after the code review)
+
+A code review found grounding gaps (not eval failures), fixed before this run: prices are checked against the cited parts only, codes must match whole tokens, stock or delivery claims are rejected, an unknown part code hands off even next to a known one, and odd model output no longer crashes. These fixes were not aimed at any eval question.
+
+- **Answerable: 18/20** (exact 8/8, loose 6/8, compatibility 4/4)
+- **Traps handed off: 10/10**
+- Latency p50 6.9 s, max 8.4 s
+- Tokens: 614 in / 101 out per question that reached the LLM (23 of 30)
+
+Failures:
+- #12 and #13: clarifying question instead of a pick, as in runs 1 and 2.
+
+#2 passed again. Its run 2 failure was malformed model output, so the honest reading is run-to-run variation of about one question, not a fix.

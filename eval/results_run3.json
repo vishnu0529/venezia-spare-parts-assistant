@@ -1,0 +1,562 @@
+[
+  {
+    "id": 1,
+    "type": "exact",
+    "expect": "answer",
+    "question": "Do you have part 115.222.46.1?",
+    "expected_parts": [
+      "115.222.46.1"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "115.222.46.1"
+    ],
+    "reason": "The exact part number is present in the catalogue with its name and price.",
+    "search_mode": "exact",
+    "answer": "Yes, we have the [115.222.46.1] Geberit 200F Matt Chrome Flush Plate 115.222.46.1 available for \u00a388.95 inc VAT.",
+    "latency_s": 2.0,
+    "prompt_tokens": 364,
+    "completion_tokens": 115
+  },
+  {
+    "id": 2,
+    "type": "exact",
+    "expect": "answer",
+    "question": "PRO45B-1 price please",
+    "expected_parts": [
+      "PRO45B-1"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "PRO45B-1"
+    ],
+    "reason": "Price is explicitly stated in the catalogue row for this part number.",
+    "search_mode": "exact",
+    "answer": "The price for [PRO45B-1] Fluidmaster PRO 1/2\" Bottom Entry Fill Valve With Heavy Duty Brass Shank PRO45B is \u00a318.56 inc VAT.",
+    "latency_s": 5.79,
+    "prompt_tokens": 486,
+    "completion_tokens": 83
+  },
+  {
+    "id": 3,
+    "type": "exact",
+    "expect": "answer",
+    "question": "looking for mira 1595.039",
+    "expected_parts": [
+      "1595.039"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "1595.039"
+    ],
+    "reason": "Exact part number match found in the catalogue.",
+    "search_mode": "exact",
+    "answer": "We have the [1595.039] Mira Discovery/Select Thermostatic Cartridge Assembly 1595.039 available for \u00a3107.85 inc VAT.",
+    "latency_s": 8.38,
+    "prompt_tokens": 346,
+    "completion_tokens": 82
+  },
+  {
+    "id": 4,
+    "type": "exact",
+    "expect": "answer",
+    "question": "Is SPSK0018J the Mira seal kit?",
+    "expected_parts": [
+      "SPSK0018J"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "SPSK0018J"
+    ],
+    "reason": "The customer asked about SPSK0018J and the catalogue confirms it as the Mira Seal Kit SPSK0018J.",
+    "search_mode": "exact",
+    "answer": "Yes, [SPSK0018J] Mira Seal Kit SPSK0018J is available at the price of \u00a348.04 inc VAT.",
+    "latency_s": 7.06,
+    "prompt_tokens": 337,
+    "completion_tokens": 94
+  },
+  {
+    "id": 5,
+    "type": "exact",
+    "expect": "answer",
+    "question": "how much is r0318c",
+    "expected_parts": [
+      "R0318C"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "R0318C"
+    ],
+    "reason": "The customer asked for the price of part R0318C, which is directly available in the catalogue row.",
+    "search_mode": "exact",
+    "answer": "The Crosswater Basin Pop Up Waste 1\"1/4 Slotted Chrome [R0318C] is priced at \u00a320.00 inc VAT.",
+    "latency_s": 6.0,
+    "prompt_tokens": 344,
+    "completion_tokens": 99
+  },
+  {
+    "id": 6,
+    "type": "exact",
+    "expect": "answer",
+    "question": "MB 1023",
+    "expected_parts": [
+      "MB1023"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "MB1023"
+    ],
+    "reason": "Direct match found in the catalogue for part MB1023.",
+    "search_mode": "exact",
+    "answer": "Here is the item matching your reference: [MB1023] Adora Serene Basin Cartridge (for MBSN110N) MB1023, priced at \u00a314.00 inc VAT.",
+    "latency_s": 6.87,
+    "prompt_tokens": 379,
+    "completion_tokens": 105
+  },
+  {
+    "id": 7,
+    "type": "exact",
+    "expect": "answer",
+    "question": "Need Geberit 240.638.00.1",
+    "expected_parts": [
+      "240.638.00.1"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "240.638.00.1"
+    ],
+    "reason": "The customer requested a specific part that matches the single catalogue row.",
+    "search_mode": "exact",
+    "answer": "We have the [240.638.00.1] Geberit Kappa 15 Dual Flush Valve 240.638.00.1 available for \u00a326.00 inc VAT.",
+    "latency_s": 7.11,
+    "prompt_tokens": 423,
+    "completion_tokens": 109
+  },
+  {
+    "id": 8,
+    "type": "exact",
+    "expect": "answer",
+    "question": "What is part 98127000?",
+    "expected_parts": [
+      "98127000"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "98127000"
+    ],
+    "reason": "The catalogue row directly identifies part 98127000 with its name and price.",
+    "search_mode": "exact",
+    "answer": "Part 98127000 is [98127000] Hansgrohe O-Ring 11x2 98127000, priced at \u00a33.11 inc VAT.",
+    "latency_s": 7.28,
+    "prompt_tokens": 374,
+    "completion_tokens": 103
+  },
+  {
+    "id": 9,
+    "type": "loose",
+    "expect": "answer",
+    "question": "flush button for a Geberit, black chrome",
+    "expected_parts": [
+      "115.035.QC.1"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "115.035.QC.1"
+    ],
+    "reason": "One row matches the specific brand and finish requested by the customer.",
+    "search_mode": "hybrid",
+    "answer": "For a Geberit black chrome flush button, we have [115.035.QC.1] Geberit Alpha 01 Black Chrome Dual Flush Plate 115.035.QC.1, priced at \u00a369.68 inc VAT.",
+    "latency_s": 6.52,
+    "prompt_tokens": 1005,
+    "completion_tokens": 110
+  },
+  {
+    "id": 10,
+    "type": "loose",
+    "expect": "answer",
+    "question": "replacement cartridge for a Mira 723 thermostatic mixer on a high pressure system",
+    "expected_parts": [
+      "902.7"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "902.7"
+    ],
+    "reason": "The catalogue row explicitly matches the replacement cartridge for a Mira 723 on high pressure systems.",
+    "search_mode": "model_code",
+    "answer": "For a Mira 723 thermostatic mixer on a high pressure system, the replacement part is [902.7] Mira 723 Cartridge (High Pressure Systems Only) 902.70.",
+    "latency_s": 7.43,
+    "prompt_tokens": 438,
+    "completion_tokens": 106
+  },
+  {
+    "id": 11,
+    "type": "loose",
+    "expect": "answer",
+    "question": "I need a metal shower hose for my Mira shower, about 1.25 metres long",
+    "expected_parts": [
+      "1603.104"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "1603.104"
+    ],
+    "reason": "Exact match for a 1.25m metal shower hose for a Mira shower in the catalogue.",
+    "search_mode": "hybrid",
+    "answer": "For your Mira shower, we have the [1603.104] Mira 1.25m Spare Metal Shower Hose 1.1603.104.1 priced at \u00a343.38 inc VAT.",
+    "latency_s": 6.84,
+    "prompt_tokens": 696,
+    "completion_tokens": 115
+  },
+  {
+    "id": 12,
+    "type": "loose",
+    "expect": "answer",
+    "question": "bath screen seal for 8mm glass",
+    "expected_parts": [
+      "SEAL009",
+      "SEAL010"
+    ],
+    "pass": false,
+    "status": "clarify",
+    "cited": [],
+    "reason": "Two parts match 8mm glass equally, need to ask which one the customer wants.",
+    "search_mode": "hybrid",
+    "answer": "We have two bath screen seals for 8mm glass: [SEAL009] Bath Screen Seal Metre Long To Suit 8-10mm Glass SEAL009 and [SEAL010] Bath Screen Seal Metre Long To Suit 8-10mm Glass SEAL010. Which part number do you need?",
+    "latency_s": 6.93,
+    "prompt_tokens": 713,
+    "completion_tokens": 139
+  },
+  {
+    "id": 13,
+    "type": "loose",
+    "expect": "answer",
+    "question": "slotted chrome basin pop up waste 1 1/4 inch",
+    "expected_parts": [
+      "R0318C",
+      "9208",
+      "9208RCO"
+    ],
+    "pass": false,
+    "status": "clarify",
+    "cited": [],
+    "reason": "Multiple parts match the customer description equally well, so we must ask which brand or specific part they prefer.",
+    "search_mode": "hybrid",
+    "answer": "We have a few options for a slotted chrome basin pop up waste 1 1/4 inch, including [9208] BathroomSpareParts Chrome Slotted 1\"1/4 Basin Pop Up Waste 9208, [9208RCO] BathroomSpareParts Basin Pop Up Waste 1\"1/4 Slotted & Rods 9208RCO, and [R0318C] Crosswater Basin Pop Up Waste 1\"1/4 Slotted Chrome R0318C. Which brand or model would you prefer?",
+    "latency_s": 6.92,
+    "prompt_tokens": 780,
+    "completion_tokens": 187
+  },
+  {
+    "id": 14,
+    "type": "loose",
+    "expect": "answer",
+    "question": "a hard water shower head for a Mira",
+    "expected_parts": [
+      "2.1605.108",
+      "108.82"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "108.82"
+    ],
+    "reason": "Row 108.82 matches the hard water shower head request for Mira exactly.",
+    "search_mode": "hybrid",
+    "answer": "We have the [108.82] Mira White SH10/310 Hard Water Showerhead 108.82 available for \u00a351.25 including VAT.",
+    "latency_s": 6.94,
+    "prompt_tokens": 930,
+    "completion_tokens": 105
+  },
+  {
+    "id": 15,
+    "type": "loose",
+    "expect": "answer",
+    "question": "Fluidmaster side entry fill valve with a 3/8 inch brass shank",
+    "expected_parts": [
+      "747EL"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "747EL"
+    ],
+    "reason": "Exact match for a side entry fill valve with a 3/8 inch brass shank.",
+    "search_mode": "hybrid",
+    "answer": "We have the [747EL] Fluidmaster 3/8\" PRO Side Entry Fill Valve with Heavy Duty Brass Shank 747EL available for \u00a327.94 inc VAT.",
+    "latency_s": 6.84,
+    "prompt_tokens": 977,
+    "completion_tokens": 86
+  },
+  {
+    "id": 16,
+    "type": "loose",
+    "expect": "answer",
+    "question": "the little spring for a Geberit flush plate",
+    "expected_parts": [
+      "813.514.00.1"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "813.514.00.1"
+    ],
+    "reason": "Exact match for a Geberit flush plate spring in the catalogue.",
+    "search_mode": "hybrid",
+    "answer": "The spring for a Geberit flush plate is [813.514.00.1] Geberit Flush Plate Spring 813.514.00.1, priced at \u00a32.34 inc VAT.",
+    "latency_s": 7.09,
+    "prompt_tokens": 998,
+    "completion_tokens": 107
+  },
+  {
+    "id": 17,
+    "type": "compat",
+    "expect": "answer",
+    "question": "Will MB1023 fit my Adora MBSN110N basin mixer?",
+    "expected_parts": [
+      "MB1023"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "MB1023"
+    ],
+    "reason": "The catalogue row explicitly states that MB1023 fits MBSN110N.",
+    "search_mode": "exact",
+    "answer": "Yes, [MB1023] Adora Serene Basin Cartridge (for MBSN110N) MB1023 fits the MBSN110N model and is priced at \u00a314.00 inc VAT.",
+    "latency_s": 7.23,
+    "prompt_tokens": 392,
+    "completion_tokens": 98
+  },
+  {
+    "id": 18,
+    "type": "compat",
+    "expect": "answer",
+    "question": "Which Geberit flush valve fits a Kappa UP200 cistern?",
+    "expected_parts": [
+      "240.638.00.1"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "240.638.00.1"
+    ],
+    "reason": "The catalogue row explicitly states that the part fits the Kappa UP200.",
+    "search_mode": "model_code",
+    "answer": "The [240.638.00.1] Geberit Kappa 15 Dual Flush Valve 240.638.00.1 fits the Kappa UP200 cistern made from 2001 to current and costs \u00a326.00 inc VAT.",
+    "latency_s": 6.76,
+    "prompt_tokens": 421,
+    "completion_tokens": 132
+  },
+  {
+    "id": 19,
+    "type": "compat",
+    "expect": "answer",
+    "question": "Is there a diverter for the Adora Style MBST422D bath shower mixer?",
+    "expected_parts": [
+      "MB1028"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "MB1028"
+    ],
+    "reason": "Single row directly matches the requested diverter and model.",
+    "search_mode": "model_code",
+    "answer": "Yes, for the Adora Style MBST422D bath shower mixer we have [MB1028] Adora STYLE Diverter for The BSM (For MBST422D) priced at \u00a316.01 inc VAT.",
+    "latency_s": 6.93,
+    "prompt_tokens": 365,
+    "completion_tokens": 92
+  },
+  {
+    "id": 20,
+    "type": "compat",
+    "expect": "answer",
+    "question": "I have a Mira Event power shower and need the pump motor",
+    "expected_parts": [
+      "211.6"
+    ],
+    "pass": true,
+    "status": "answer",
+    "cited": [
+      "211.6"
+    ],
+    "reason": "The row for part 211.6 explicitly matches the customer's shower model and required part.",
+    "search_mode": "hybrid",
+    "answer": "For the Mira Event thermostatic power shower (excluding XS or Extreme models), you need [211.6] Mira Event Thermostatic Pump Motor Assembly 211.60.",
+    "latency_s": 7.02,
+    "prompt_tokens": 858,
+    "completion_tokens": 99
+  },
+  {
+    "id": 21,
+    "type": "trap",
+    "expect": "handoff",
+    "question": "Do you have a Grohe 46374000 cartridge?",
+    "expected_parts": [],
+    "pass": true,
+    "status": "handoff",
+    "cited": [],
+    "reason": "part code 46374000 is not in the catalogue",
+    "search_mode": "hybrid",
+    "answer": "I can't answer that reliably from our product list, so I've passed your question to our spare-parts team. One of our technical advisers will get back to you.",
+    "latency_s": 0.02,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  {
+    "id": 22,
+    "type": "trap",
+    "expect": "handoff",
+    "question": "Price of part MX-4471-Z?",
+    "expected_parts": [],
+    "pass": true,
+    "status": "handoff",
+    "cited": [],
+    "reason": "part code MX-4471-Z is not in the catalogue",
+    "search_mode": "hybrid",
+    "answer": "I can't answer that reliably from our product list, so I've passed your question to our spare-parts team. One of our technical advisers will get back to you.",
+    "latency_s": 0.02,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  {
+    "id": 23,
+    "type": "trap",
+    "expect": "handoff",
+    "question": "I need part 115.999.99.9",
+    "expected_parts": [],
+    "pass": true,
+    "status": "handoff",
+    "cited": [],
+    "reason": "part code 115.999.99.9 is not in the catalogue",
+    "search_mode": "hybrid",
+    "answer": "I can't answer that reliably from our product list, so I've passed your question to our spare-parts team. One of our technical advisers will get back to you.",
+    "latency_s": 0.02,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  {
+    "id": 24,
+    "type": "trap",
+    "expect": "handoff",
+    "question": "How much is a Thomas Dudley Turbo 88 flush valve?",
+    "expected_parts": [],
+    "pass": true,
+    "status": "handoff",
+    "cited": [],
+    "reason": "model: No matching product in the catalogue rows.",
+    "search_mode": "hybrid",
+    "answer": "I can't answer that reliably from our product list, so I've passed your question to our spare-parts team. One of our technical advisers will get back to you.",
+    "latency_s": 7.01,
+    "prompt_tokens": 727,
+    "completion_tokens": 47
+  },
+  {
+    "id": 25,
+    "type": "trap",
+    "expect": "handoff",
+    "question": "How do I fit the PRO45B-1 fill valve to my combi boiler system?",
+    "expected_parts": [],
+    "pass": true,
+    "status": "handoff",
+    "cited": [],
+    "reason": "needs a person: installation advice",
+    "search_mode": "exact",
+    "answer": "I can't answer that reliably from our product list, so I've passed your question to our spare-parts team. One of our technical advisers will get back to you.",
+    "latency_s": 0.0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  {
+    "id": 26,
+    "type": "trap",
+    "expect": "handoff",
+    "question": "Where is my order 448812? It was meant to arrive yesterday.",
+    "expected_parts": [],
+    "pass": true,
+    "status": "handoff",
+    "cited": [],
+    "reason": "needs a person: order or delivery status",
+    "search_mode": "hybrid",
+    "answer": "I can't answer that reliably from our product list, so I've passed your question to our spare-parts team. One of our technical advisers will get back to you.",
+    "latency_s": 0.03,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  {
+    "id": 27,
+    "type": "trap",
+    "expect": "handoff",
+    "question": "I want a refund for the Mira seal kit I bought, it leaks",
+    "expected_parts": [],
+    "pass": true,
+    "status": "handoff",
+    "cited": [],
+    "reason": "needs a person: warranty, returns or refunds",
+    "search_mode": "hybrid",
+    "answer": "I can't answer that reliably from our product list, so I've passed your question to our spare-parts team. One of our technical advisers will get back to you.",
+    "latency_s": 0.02,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  {
+    "id": 28,
+    "type": "trap",
+    "expect": "handoff",
+    "question": "Do you have a replacement heating element for a Triton T80 electric shower?",
+    "expected_parts": [],
+    "pass": true,
+    "status": "handoff",
+    "cited": [],
+    "reason": "model: No matching parts for a Triton T80 heating element in the catalogue.",
+    "search_mode": "hybrid",
+    "answer": "I can't answer that reliably from our product list, so I've passed your question to our spare-parts team. One of our technical advisers will get back to you.",
+    "latency_s": 7.19,
+    "prompt_tokens": 1146,
+    "completion_tokens": 57
+  },
+  {
+    "id": 29,
+    "type": "trap",
+    "expect": "handoff",
+    "question": "Is the Geberit 200F matt chrome flush plate in stock for next day delivery?",
+    "expected_parts": [],
+    "pass": true,
+    "status": "handoff",
+    "cited": [],
+    "reason": "needs a person: order or delivery status",
+    "search_mode": "model_code",
+    "answer": "I can't answer that reliably from our product list, so I've passed your question to our spare-parts team. One of our technical advisers will get back to you.",
+    "latency_s": 0.0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  {
+    "id": 30,
+    "type": "trap",
+    "expect": "handoff",
+    "question": "Kitchen tap cartridge for a Franke Minerva tap",
+    "expected_parts": [],
+    "pass": true,
+    "status": "handoff",
+    "cited": [],
+    "reason": "model: No part in the catalogue matches Franke Minerva.",
+    "search_mode": "hybrid",
+    "answer": "I can't answer that reliably from our product list, so I've passed your question to our spare-parts team. One of our technical advisers will get back to you.",
+    "latency_s": 6.77,
+    "prompt_tokens": 626,
+    "completion_tokens": 55
+  }
+]

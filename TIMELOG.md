@@ -20,3 +20,4 @@ Paused time (waiting on Vishnu, no work happening) is logged as a pause and not 
 - 13:31 GMT: fixed 2 failures (answer check joined 'part 98127000' into a fake code; model codes in descriptions such as Kappa UP200 were not searched). Re-running eval once.
 - 13:32 GMT: Phase 3 done. RESULTS.md written. Phase 4 start.
 - 13:34 GMT: Streamlit app checked in the browser (chat answer with citation, hand-off, team inbox). README filled. Running code review.
+- 13:35 GMT: code review done; fixed 8 findings (grounding checks, unknown-code hand-off in all modes, crash on odd JSON, inbox shows plain text). 12 tests pass. Confirmation eval run 3 on the reviewed code.

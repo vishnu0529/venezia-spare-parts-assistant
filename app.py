@@ -11,6 +11,7 @@ from assistant.answer import HANDOFF_LOG, answer
 
 st.set_page_config(page_title="Bathroom Spare Parts assistant (demo)", page_icon="🔧")
 st.title("Spare-parts assistant (demo)")
+# Local demo only. In production the Team inbox would sit behind staff login.
 st.caption(
     "Answers only from a sample of public bathroomspareparts.co.uk product pages "
     "collected on 5 Dec 2026. Not live with customers. Prices and details may have "
@@ -72,12 +73,15 @@ with inbox_tab:
     if not HANDOFF_LOG.exists():
         st.write("No hand-offs yet.")
     else:
-        records = [
-            json.loads(line) for line in HANDOFF_LOG.read_text().splitlines() if line
-        ]
+        records = []
+        for line in HANDOFF_LOG.read_text().splitlines():
+            try:
+                records.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue  # one bad line should not hide the rest
         for rec in reversed(records):
             with st.container(border=True):
-                st.markdown(f"**{rec['question']}**")
+                st.text(rec["question"])  # plain text: customer input is never rendered as markdown
                 st.caption(f"{rec['time']} · reason: {rec['reason']}")
                 if rec["candidates"]:
                     st.caption("Possible parts: " + ", ".join(rec["candidates"]))
