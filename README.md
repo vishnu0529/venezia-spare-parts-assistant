@@ -2,6 +2,7 @@
 
 A small assistant that answers customer questions about spare parts using only the product list it is given.
 Built for Ross at Venezia as the AI challenge. Not live with customers.
+Time taken: see [TIMELOG.md](TIMELOG.md).
 
 ## What it does
 
@@ -19,10 +20,10 @@ Built for Ross at Venezia as the AI challenge. Not live with customers.
 ## Data source
 
 **Sample of public product pages from bathroomspareparts.co.uk, collected 5 Dec 2026.**
-COUNT_PLACEHOLDER
+102 products across 5 categories: tap cartridges (27), toilet and cistern parts (25), wastes (18), seals and washers (20), shower parts (12). Brands include Mira, Geberit, Adora, Fluidmaster and Hansgrohe.
 robots.txt allows product and category pages and asks for a 10 second crawl delay, which the collector keeps to (`scripts/collect_catalogue.py`).
 Facts come only from each page's structured product data (name, part number, brand, description, price inc VAT, URL).
-"Fits" is taken only from what the product name says (for example "(for MBSN110N)").
+"Fits" comes only from what the product name or description says (for example "(for MBSN110N)" or "Kappa UP200").
 Prices may have changed since collection. This is not Venezia's full catalogue.
 
 ## How to run
@@ -39,18 +40,43 @@ Eval: `.venv/bin/python eval/run_eval.py run1`.
 
 ## Eval results
 
-EVAL_PLACEHOLDER
+30 questions written before the first run (`eval/questions.json`): 20 answerable, 10 traps that must be handed off.
+Full write-up with every failure: [eval/RESULTS.md](eval/RESULTS.md).
+
+| Run | Answerable (correct part cited) | Traps handed off | Latency p50 |
+|---|---|---|---|
+| 1, before fixes | 16/20 | 10/10 | 6.6 s |
+| 2, after 2 fixes | 17/20 | 10/10 | 6.8 s |
+
+Run 2 failures: one exact part-number question handed off because the model returned malformed output twice (it passed in run 1), and two loose questions where it asked a clarifying question between two or three equally good matches instead of picking one.
+No trap got an invented part, price or answer.
+Latency includes a 7 second gap between model calls to stay inside the free tier. About 640 tokens in and 100 out per question that reaches the model.
+
+Example from the demo:
+
+> **Customer:** I need a cartridge for my Adora Serene basin tap
+> **Assistant:** For your Adora Serene basin tap, we have [MB1023] Adora Serene Basin Cartridge (for MBSN110N) MB1023 which is priced at £14.00 inc VAT.
+> Cited: **[MB1023]** Adora Serene Basin Cartridge (for MBSN110N) MB1023, £14.00, product page link
+>
+> **Customer:** Where is my order 448812?
+> **Assistant:** I can't answer that reliably from our product list, so I've passed your question to our spare-parts team. One of our technical advisers will get back to you.
+> Team inbox: "Where is my order 448812?", reason: needs a person: order or delivery status
 
 ## How it is built
 
 - `assistant/search.py`: part-number lookup first (normalised exact match, then prefix such as MB1039 matching MB1039-01 and -02, then model codes named in a product), hybrid search as the fallback.
 - `assistant/answer.py`: hand-off rules, prompt, citation and fact check, one retry.
 - `assistant/vector_store.py`, `embeddings.py`, `llm_client.py`: adapted from my earlier Proposal Response Assistant (Qdrant local mode, fastembed `bge-small-en-v1.5`, Gemini). That project scored 50/50 on its golden set with 12/12 traps refused.
-- Model: `gemini-3.6-flash`. Embeddings run locally.
+- Model: `gemini-3.5-flash-lite` (Gemini free tier). Embeddings run locally.
 
 ## Known limits
 
-LIMITS_PLACEHOLDER
+- 102 products, not 20,000. Search quality on the full range is not measured.
+- 30 test questions written by me, not real customer messages.
+- Uses a small free model (`gemini-3.5-flash-lite`). It occasionally returns malformed output; that becomes a hand-off, not a wrong answer. The free tier also limits calls per day.
+- "Fits" data is thin: only what product names and descriptions say. Real compatibility data would make "does X fit Y" much stronger.
+- The rules that send installation, gas, refunds, orders and stock to a person are keyword based, so they can miss unusual wording or catch a harmless question.
+- Not live with customers. No login, no rate limiting, single user.
 
 ## What I would do next with your real catalogue
 

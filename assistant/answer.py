@@ -183,6 +183,8 @@ def _answer(question: str, already_clarified: bool) -> Reply:
     found = find_parts(question)
     candidates = [r["part_number"] for r in found.rows]
     if topic:
+        if found.mode == "hybrid":  # loose matches are noise for an order or refund query
+            candidates = []
         return Reply(
             "handoff",
             "",

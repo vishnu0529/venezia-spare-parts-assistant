@@ -18,4 +18,5 @@ Paused time (waiting on Vishnu, no work happening) is logged as a pause and not 
 - 13:17 GMT: eval run 1 on gemini-3.6-flash stopped at item 15: free tier allows 20 requests/day for that model. Probed others: 3.8-flash and 3.5-flash-lite answer, 3.5-flash out of quota, 3.7-flash overloaded, 2.5-flash retired. Switched to gemini-3.5-flash-lite and restarted the eval from item 1 (partial run discarded, noted in RESULTS.md).
 - 13:29 GMT: eval run 1 complete on gemini-3.5-flash-lite: 16/20 answerable, 10/10 traps.
 - 13:31 GMT: fixed 2 failures (answer check joined 'part 98127000' into a fake code; model codes in descriptions such as Kappa UP200 were not searched). Re-running eval once.
-- 13:35 GMT: Phase 3 done. RESULTS.md written. Phase 4 start.
+- 13:32 GMT: Phase 3 done. RESULTS.md written. Phase 4 start.
+- 13:34 GMT: Streamlit app checked in the browser (chat answer with citation, hand-off, team inbox). README filled. Running code review.
