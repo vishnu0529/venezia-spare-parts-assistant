@@ -31,3 +31,4 @@ Paused time (waiting on Vishnu, no work happening) is logged as a pause and not 
 - 19:52 GMT: STOP. Frontend pass done: redesigned app (header, example questions, part cards, clarify flow, filterable team inbox, catalogue tab), checked in the browser, screenshots in README. (8 min)
 
 **Revised total: 84 min (1 h 24 min) of the 3 h cap.** 76 min for the build plus 8 min for the frontend pass (19:44 to 19:52).
+- 19:12 GMT: hosting only, after the build. Vishnu deployed the app on Streamlit Community Cloud. Added a first-start index build to app.py (qdrant_data/ is not in the repo, so the hosted copy had an empty index) and put the live link in README and SEND.md. Not counted in the build total above.

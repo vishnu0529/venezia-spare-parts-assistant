@@ -62,6 +62,21 @@ CSS = """
 st.markdown(CSS, unsafe_allow_html=True)
 
 
+@st.cache_resource(show_spinner="Loading the product list...")
+def ensure_index() -> int:
+    """Build the search index on first start if it is empty (e.g. on Streamlit Cloud,
+    where qdrant_data/ is not in the repo). Local runs that already ran ingest skip this."""
+    from assistant import vector_store
+    from assistant.config import QDRANT_COLLECTION
+    from assistant.ingest import ingest
+
+    count = vector_store.get_client().count(collection_name=QDRANT_COLLECTION).count
+    return count if count else ingest()
+
+
+ensure_index()
+
+
 @st.cache_data
 def catalogue() -> list[dict]:
     return load_rows()

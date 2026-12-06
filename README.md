@@ -4,6 +4,8 @@ A small assistant that answers customer questions about spare parts using only t
 Built for Ross at Venezia as the AI challenge. Not live with customers.
 Time taken: see [TIMELOG.md](TIMELOG.md).
 
+**Live demo:** https://venezia-spare-parts-assistant-imtzgvygs8wtqpfha6y6rb.streamlit.app/ (no install needed; the first load can take a minute while it builds the search index).
+
 ## Screenshots
 
 ![Customer chat with a cited answer and a hand-off](docs/2-chat.png)
