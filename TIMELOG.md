@@ -32,3 +32,4 @@ Paused time (waiting on Vishnu, no work happening) is logged as a pause and not 
 
 **Revised total: 84 min (1 h 24 min) of the 3 h cap.** 76 min for the build plus 8 min for the frontend pass (19:44 to 19:52).
 - 19:12 GMT: hosting only, after the build. Vishnu deployed the app on Streamlit Community Cloud. Added a first-start index build to app.py (qdrant_data/ is not in the repo, so the hosted copy had an empty index) and put the live link in README and SEND.md. Not counted in the build total above.
+- 14:29 GMT 7 Dec: hosting fix only (not counted): hosted demo got Gemini 503 overloaded; added fallback to a second model on 503/429.
