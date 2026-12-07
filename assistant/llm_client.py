@@ -61,6 +61,13 @@ def _anthropic_client():
     )
 
 
+_FALLBACK_MODELS = [
+    m.strip()
+    for m in os.environ.get(
+        "LLM_FALLBACK_MODELS", "gemini-3.5-flash-lite,gemini-3.8-flash"
+    ).split(",")
+    if m.strip()
+]
 _MIN_INTERVAL = float(os.environ.get("LLM_MIN_INTERVAL_SECONDS", "0") or 0)
 _last_call = 0.0
 _pace_lock = threading.Lock()
@@ -81,9 +88,21 @@ def call_llm(system: str, user: str, max_tokens: int = 1024) -> LLMResult:
     _pace()
     provider = LLM_PROVIDER.lower()
     if provider == "google":
+        from google.genai import errors
+
         client = _google_client()
         prompt = f"{system}\n\n{user}"
-        response = client.models.generate_content(model=LLM_MODEL, contents=prompt)
+        # If the main model is overloaded (503) or out of free quota (429),
+        # try the fallbacks in order before giving up (which means a hand-off).
+        models = [LLM_MODEL] + [m for m in _FALLBACK_MODELS if m != LLM_MODEL]
+        for i, model in enumerate(models):
+            try:
+                response = client.models.generate_content(model=model, contents=prompt)
+                break
+            except (errors.ServerError, errors.ClientError) as exc:
+                busy = getattr(exc, "code", None) in (429, 503)
+                if not busy or i == len(models) - 1:
+                    raise
         usage = getattr(response, "usage_metadata", None)
         prompt_tokens = int(getattr(usage, "prompt_token_count", 0) or 0)
         completion_tokens = int(getattr(usage, "candidates_token_count", 0) or 0)
